@@ -1,0 +1,124 @@
+---
+title: "Lab Report"
+output: pdf_document
+subtitle: "Yash Mittal"
+date: "2025-11-02"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 7, fig.height = 5)
+```
+
+## Data Loading
+
+```{r}
+# Read in the dataset
+df <- read.csv("Absenteeism_at_work.csv", sep = ";", header = TRUE)
+
+# Display structure of the data
+str(df)
+```
+
+## Scatter Plot of Height vs. Weight
+
+```{r}
+# Remove missing values for height and weight
+df_clean <- df[!is.na(df$Height) & !is.na(df$Weight), ]
+
+# Create scatter plot
+plot(df_clean$Weight, df_clean$Height,
+     main = "Height vs. Weight",
+     xlab = "Weight (kg)",
+     ylab = "Height (cm)",
+     pch = 19,
+     col = "steelblue")
+```
+
+**Comment:** The scatter plot shows a general positive relationship between weight and height, which is expected as taller individuals tend to weigh more. The points are somewhat dispersed, indicating variability in body composition among individuals.
+
+## Histogram of Hours of Absences
+
+```{r}
+# Create histogram of absence hours
+hist(df$Absenteeism.time.in.hours,
+     main = "Distribution of Absence Hours",
+     xlab = "Hours of Absence",
+     ylab = "Frequency",
+     col = "lightblue",
+     border = "black")
+```
+
+**Comment:** The histogram shows that most absences are relatively short, with the majority falling below 20 hours. The distribution is right-skewed, suggesting that while most absences are brief, there are some instances of longer absence periods.
+
+## Histogram of Age
+
+```{r}
+# Create histogram of age
+hist(df$Age,
+     main = "Distribution of Age",
+     xlab = "Age (years)",
+     ylab = "Frequency",
+     col = "lightgreen",
+     border = "black")
+```
+
+**Comment:** The age distribution shows that the workforce is spread across various age groups, with a concentration of employees in their 30s and 40s. The distribution appears fairly normal with a slight right skew.
+
+## Bar Plot of Hours by Month
+
+```{r}
+# Calculate total hours by month using tapply
+hours_by_month <- tapply(df$Absenteeism.time.in.hours, df$Month.of.absence, sum)
+
+# Create bar plot
+barplot(hours_by_month,
+        main = "Total Absence Hours by Month",
+        xlab = "Month",
+        ylab = "Total Hours of Absence",
+        col = "coral",
+        border = "black")
+```
+
+**Comment:** The bar plot reveals variation in absence hours across different months. Some months show notably higher total absence hours, which could be related to seasonal factors, holidays, or illness patterns throughout the year.
+
+## Box Plots of Hours by Social Smoker
+
+```{r}
+# Create box plots for social smoker
+boxplot(Absenteeism.time.in.hours ~ Social.smoker, 
+        data = df,
+        main = "Absence Hours by Social Smoker Status",
+        xlab = "Social Smoker (0 = No, 1 = Yes)",
+        ylab = "Hours of Absence",
+        col = c("lightblue", "salmon"),
+        border = "black",
+        names = c("Non-Smoker", "Smoker"))
+
+legend("topright", 
+       legend = c("Non-Smoker", "Smoker"),
+       fill = c("lightblue", "salmon"),
+       border = "black")
+```
+
+**Comment:** The box plots suggest that there may be some difference in absence patterns between smokers and non-smokers, though both groups show similar median values. The presence of outliers in both groups indicates that extended absences occur regardless of smoking status.
+
+## Box Plots of Hours by Social Drinker
+
+```{r}
+# Create box plots for social drinker
+boxplot(Absenteeism.time.in.hours ~ Social.drinker, 
+        data = df,
+        main = "Absence Hours by Social Drinker Status",
+        xlab = "Social Drinker (0 = No, 1 = Yes)",
+        ylab = "Hours of Absence",
+        col = c("lightgreen", "orchid"),
+        border = "black",
+        names = c("Non-Drinker", "Drinker"))
+
+legend("topright", 
+       legend = c("Non-Drinker", "Drinker"),
+       fill = c("lightgreen", "orchid"),
+       border = "black")
+```
+
+**Comment:** The box plots comparing social drinkers and non-drinkers show relatively similar distributions of absence hours. Both groups have comparable medians and ranges, suggesting that social drinking status alone may not be a strong predictor of absenteeism in this dataset.
